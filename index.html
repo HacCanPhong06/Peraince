@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Góc Truyện Nhỏ - Đọc Truyện &amp; Tác Giả</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #fdfbf7;
+      --bg-card: #ffffff;
+      --bg-sub: #f4efe6;
+      --text-main: #2c2825;
+      --text-muted: #78716c;
+      --border-color: #e7e0d5;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --reader-font: 'Lora', serif;
+      --reader-size: 18px;
+      --reader-line: 1.85;
+    }
+
+    body.theme-sepia {
+      --bg-main: #f5efe0;
+      --bg-card: #faf6eb;
+      --bg-sub: #ebe3d0;
+      --text-main: #3b3226;
+      --text-muted: #7c6f5b;
+      --border-color: #dfd5be;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+    }
+
+    body.theme-dark {
+      --bg-main: #121316;
+      --bg-card: #1c1e24;
+      --bg-sub: #252830;
+      --text-main: #e2e4e9;
+      --text-muted: #9499a6;
+      --border-color: #2e323d;
+      --accent: #fb7185;
+      --accent-soft: rgba(251, 113, 133, 0.15);
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-surface { background-color: var(--bg-card); border-color: var(--border-color); }
+    .sub-surface { background-color: var(--bg-sub); border-color: var(--border-color); }
+    .text-muted-custom { color: var(--text-muted); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-text { color: var(--accent); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+
+    .story-content {
+      font-family: var(--reader-font);
+      font-size: var(--reader-size);
+      line-height: var(--reader-line);
+      text-align: justify;
+    }
+
+    .story-content p {
+      margin-bottom: 1.15em;
+      text-indent: 1.5em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b card-surface/90">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-9 h-9 rounded-xl accent-bg text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          🍋
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight leading-none">Góc Truyện Nhỏ</h1>
+          <p id="mode-subtitle" class="text-[11px] text-muted-custom mt-0.5">Chế độ độc giả</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="toggleSettingsDrawer()" title="Cài đặt hiển thị"
+          class="px-2.5 py-1.5 rounded-xl border sub-surface text-xs font-bold active:scale-95 transition">
+          Aa
+        </button>
+
+        <button type="button" onclick="openAuthorModal()" id="btn-author-mode"
+          class="px-3 py-1.5 rounded-xl border sub-surface text-xs font-bold flex items-center gap-1 active:scale-95 transition">
+          <span id="author-lock-icon">🔒</span>
+          <span id="author-btn-label">Tác giả</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh chỉnh giao diện -->
+    <div id="settings-drawer" class="hidden border-t card-surface px-4 py-3.5 shadow-lg">
+      <div class="max-w-2xl mx-auto space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-muted-custom">Màu nền:</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setTheme('light')" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-[#fdfbf7] text-stone-800 font-bold">Sáng</button>
+            <button type="button" onclick="setTheme('sepia')" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-[#f5efe0] text-amber-950 font-bold">Giấy cũ</button>
+            <button type="button" onclick="setTheme('dark')" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-[#121316] text-slate-200 font-bold">Ban đêm</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-muted-custom">Cỡ chữ:</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeFontSize(-1)" class="w-8 h-8 rounded-lg border sub-surface font-extrabold">A-</button>
+            <span id="font-size-label" class="w-11 text-center font-bold">18px</span>
+            <button type="button" onclick="changeFontSize(1)" class="w-8 h-8 rounded-lg border sub-surface font-extrabold">A+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-muted-custom">Kiểu chữ:</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setFontFamily('serif')" class="px-3 py-1.5 rounded-lg border sub-surface font-bold" style="font-family: 'Lora', serif;">Có chân</button>
+            <button type="button" onclick="setFontFamily('sans')" class="px-3 py-1.5 rounded-lg border sub-surface font-bold">Không chân</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thanh công cụ riêng cho Tác giả (chỉ hiện khi đã đăng nhập Token) -->
+    <div id="author-toolbar" class="hidden border-t accent-soft-bg px-4 py-2.5">
+      <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 text-xs">
+        <span class="font-bold accent-text truncate">✍️ Đang bật quyền tác giả</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openAddStoryModal()" class="px-2.5 py-1.5 rounded-lg card-surface border font-extrabold">
+            + Truyện mới
+          </button>
+          <button type="button" onclick="openAddChapterModal()" class="px-2.5 py-1.5 rounded-lg accent-bg text-white font-extrabold">
+            + Đăng chương
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-5">
+
+    <!-- TAB 1: KỆ TRUYỆN -->
+    <section id="tab-home" class="space-y-5 animate-fade-up">
+      <div id="continue-reading-box" class="hidden rounded-2xl p-4 border card-surface shadow-sm flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold uppercase tracking-wider accent-text">📖 Đang đọc dở</div>
+          <div id="continue-story-title" class="font-extrabold text-sm truncate mt-0.5"></div>
+          <div id="continue-chapter-title" class="text-xs text-muted-custom truncate"></div>
+        </div>
+        <button type="button" id="continue-btn" class="px-4 py-2 rounded-xl accent-bg text-white text-xs font-extrabold shrink-0 shadow-sm">
+          Đọc tiếp ➔
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-base">📚 Danh sách tác phẩm</h2>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="loadStoriesFromRepo(true)" class="text-xs font-bold text-muted-custom px-2 py-1 rounded-lg border sub-surface">
+              ↻ Tải lại
+            </button>
+            <span id="story-count-badge" class="text-xs font-bold text-muted-custom">0 truyện</span>
+          </div>
+        </div>
+        <div id="story-list" class="space-y-3.5">
+          <div class="rounded-3xl p-6 border card-surface text-center text-xs text-muted-custom">
+            Đang tải kệ truyện từ GitHub...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHI TIẾT TRUYỆN -->
+    <section id="tab-detail" class="hidden space-y-5 animate-fade-up">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-xs font-bold text-muted-custom">
+          <span>← Quay lại kệ truyện</span>
+        </button>
+
+        <button type="button" id="btn-delete-story" class="hidden inline-flex items-center gap-1 text-xs font-bold text-rose-600 px-3 py-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10">
+          <span>🗑️ Xoá truyện</span>
+        </button>
+      </div>
+
+      <div class="rounded-3xl p-5 border card-surface shadow-sm space-y-4">
+        <div class="flex gap-4 items-start">
+          <div id="detail-cover" class="w-24 h-32 rounded-2xl shrink-0 flex items-center justify-center text-4xl shadow-inner border sub-surface"></div>
+          <div class="space-y-1.5 flex-1 min-w-0">
+            <div id="detail-tags" class="flex flex-wrap gap-1.5"></div>
+            <h2 id="detail-title" class="font-extrabold text-lg leading-snug"></h2>
+            <p id="detail-author" class="text-xs font-semibold text-muted-custom"></p>
+            <p id="detail-status" class="text-xs font-bold accent-text"></p>
+          </div>
+        </div>
+
+        <p id="detail-desc" class="text-xs sm:text-sm text-muted-custom leading-relaxed border-t pt-3" style="border-color: var(--border-color);"></p>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" id="btn-read-first" class="flex-1 py-2.5 rounded-xl accent-bg text-white text-xs sm:text-sm font-extrabold shadow-sm disabled:opacity-40">
+            Đọc từ đầu
+          </button>
+          <button type="button" id="btn-read-latest" class="flex-1 py-2.5 rounded-xl border sub-surface text-xs sm:text-sm font-extrabold disabled:opacity-40">
+            Chương mới nhất
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl p-5 border card-surface shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-extrabold text-sm sm:text-base">📑 Mục lục chương</h3>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-detail-add-chap" onclick="openAddChapterModal(currentStoryId)" class="hidden text-xs font-extrabold accent-text px-2.5 py-1 rounded-lg accent-soft-bg">
+              + Thêm chương
+            </button>
+            <button type="button" onclick="toggleChapterSort()" id="sort-chapter-btn" class="text-xs font-bold text-muted-custom px-2.5 py-1 rounded-lg border sub-surface">
+              ⇅ Cũ → Mới
+            </button>
+          </div>
+        </div>
+        <div id="chapter-list" class="divide-y" style="border-color: var(--border-color);"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRÌNH ĐỌC -->
+    <section id="tab-reader" class="hidden space-y-5 animate-fade-up">
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <button type="button" id="reader-back-detail" class="px-3 py-1.5 rounded-xl border sub-surface font-bold">
+          ← Mục lục
+        </button>
+        <span id="reader-story-name" class="font-bold text-muted-custom truncate max-w-[180px]"></span>
+      </div>
+
+      <article class="rounded-3xl p-5 sm:p-8 border card-surface shadow-sm space-y-6">
+        <div class="text-center space-y-1.5 border-b pb-5" style="border-color: var(--border-color);">
+          <div id="reader-chap-num" class="text-xs font-extrabold uppercase tracking-widest accent-text"></div>
+          <h2 id="reader-chap-title" class="text-xl sm:text-2xl font-extrabold leading-snug"></h2>
+          <div id="reader-chap-meta" class="text-[11px] text-muted-custom"></div>
+        </div>
+
+        <div id="reader-body" class="story-content"></div>
+
+        <div id="reader-author-note-box" class="hidden rounded-2xl p-4 sub-surface border text-xs space-y-1">
+          <div class="font-extrabold accent-text">💬 Lời nhắn của tác giả:</div>
+          <p id="reader-author-note" class="text-muted-custom leading-relaxed"></p>
+        </div>
+      </article>
+
+      <div class="grid grid-cols-3 gap-2.5 pt-1 pb-4">
+        <button type="button" id="btn-prev-chap" onclick="navigateChapter(-1)"
+          class="py-3 px-2 rounded-2xl border card-surface text-xs font-extrabold flex items-center justify-center gap-1 disabled:opacity-40">
+          <span>❮</span><span>Trước</span>
+        </button>
+
+        <select id="reader-chap-select" onchange="jumpToChapter(this.value)"
+          class="py-3 px-2 rounded-2xl border card-surface text-xs font-bold text-center focus:outline-none truncate">
+        </select>
+
+        <button type="button" id="btn-next-chap" onclick="navigateChapter(1)"
+          class="py-3 px-2 rounded-2xl accent-bg text-white text-xs font-extrabold flex items-center justify-center gap-1 disabled:opacity-40 shadow-sm">
+          <span>Sau</span><span>❯</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: GÓC LINH TINH -->
+    <section id="tab-extras" class="hidden space-y-5 animate-fade-up">
+      <div class="space-y-1">
+        <h2 class="font-extrabold text-lg">✨ Góc Linh Tinh &amp; Hồ Sơ</h2>
+        <p class="text-xs text-muted-custom">Hồ sơ nhân vật, bối cảnh thế giới và ghi chú bên lề.</p>
+      </div>
+      <div id="extras-list" class="space-y-3.5"></div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 border-t card-surface/95 backdrop-blur-md">
+    <div class="max-w-2xl mx-auto grid grid-cols-3 py-2">
+      <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-0.5 text-xs font-extrabold accent-text">
+        <span class="text-lg">📚</span><span>Kệ truyện</span>
+      </button>
+      <button type="button" onclick="openLastOrFirstRead()" id="nav-read" class="flex flex-col items-center gap-0.5 text-xs font-bold text-muted-custom">
+        <span class="text-lg">📖</span><span>Đọc truyện</span>
+      </button>
+      <button type="button" onclick="switchTab('extras')" id="nav-extras" class="flex flex-col items-center gap-0.5 text-xs font-bold text-muted-custom">
+        <span class="text-lg">✨</span><span>Góc linh tinh</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: CẤU HÌNH TÁC GIẢ & GITHUB TOKEN -->
+  <div id="author-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl card-surface border p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
+        <h3 class="font-extrabold text-base">🔑 Xác thực quyền Tác giả (GitHub)</h3>
+        <button type="button" onclick="closeAuthorModal()" class="w-8 h-8 rounded-full sub-surface font-bold text-sm">✕</button>
+      </div>
+
+      <p class="text-xs text-muted-custom leading-relaxed">
+        Thông tin dưới đây chỉ lưu trên trình duyệt của bồ để cập nhật thẳng vào file <code>stories.json</code> trên GitHub. Độc giả mở link web sẽ không thấy công cụ đăng/xoá truyện.
+      </p>
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold block mb-1">GitHub Username:</label>
+            <input type="text" id="cfg-owner" placeholder="VD: cuunho" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          </div>
+          <div>
+            <label class="font-bold block mb-1">Tên Repo (Kho):</label>
+            <input type="text" id="cfg-repo" placeholder="VD: goc-truyen-nho" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold block mb-1">Nhánh (Branch):</label>
+            <input type="text" id="cfg-branch" value="main" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          </div>
+          <div>
+            <label class="font-bold block mb-1">Đường dẫn file dữ liệu:</label>
+            <input type="text" id="cfg-path" value="stories.json" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-1">GitHub Personal Access Token (Fine-grained hoặc Classic có quyền Contents):</label>
+          <input type="password" id="cfg-token" placeholder="Dán token của bồ vào đây..." class="w-full p-2.5 rounded-xl border sub-surface font-mono focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 pt-2">
+        <button type="button" onclick="saveAuthorConfig()" class="flex-1 py-3 rounded-xl accent-bg text-white text-xs font-extrabold shadow-sm">
+          Lưu &amp; Bật quyền tác giả
+        </button>
+        <button type="button" onclick="logoutAuthorMode()" class="py-3 px-4 rounded-xl border sub-surface text-xs font-bold text-rose-600">
+          Khoá / Thoát
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM TRUYỆN MỚI -->
+  <div id="add-story-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-xl rounded-t-3xl sm:rounded-3xl card-surface border p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
+        <h3 class="font-extrabold text-base">📚 Đăng truyện mới lên GitHub</h3>
+        <button type="button" onclick="closeAddStoryModal()" class="w-8 h-8 rounded-full sub-surface font-bold text-sm">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold block mb-1">Tên truyện (*):</label>
+          <input type="text" id="new-story-title" placeholder="Nhập tên truyện..." class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="font-bold block mb-1">Icon bìa:</label>
+            <input type="text" id="new-story-emoji" value="🌸" maxlength="4" class="w-full p-2.5 rounded-xl border sub-surface font-bold text-center focus:outline-none" />
+          </div>
+          <div class="col-span-2">
+            <label class="font-bold block mb-1">Tác giả:</label>
+            <input type="text" id="new-story-author" value="Cửu Nhỏ Vị Chanh" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Tag / Thể loại (cách nhau dấu phẩy):</label>
+          <input type="text" id="new-story-tags" placeholder="VD: Bách hợp, Thanh xuân" class="w-full p-2.5 rounded-xl border sub-surface focus:outline-none" />
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Văn án:</label>
+          <textarea id="new-story-desc" rows="3" placeholder="Giới thiệu ngắn về truyện..." class="w-full p-3 rounded-xl border sub-surface leading-relaxed focus:outline-none"></textarea>
+        </div>
+        <div class="border-t pt-3 space-y-2" style="border-color: var(--border-color);">
+          <div class="font-bold accent-text">Chương 1 (tuỳ chọn):</div>
+          <input type="text" id="new-story-c1-title" placeholder="Tên chương 1..." class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          <textarea id="new-story-c1-content" rows="4" placeholder="Nội dung chương 1..." class="w-full p-3 rounded-xl border sub-surface leading-relaxed focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <button type="button" id="btn-submit-new-story" onclick="submitNewStoryToGitHub()" class="w-full py-3 rounded-xl accent-bg text-white text-xs font-extrabold shadow-sm">
+        🚀 Xuất bản truyện lên GitHub
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM CHƯƠNG MỚI -->
+  <div id="add-chapter-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-xl rounded-t-3xl sm:rounded-3xl card-surface border p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
+        <h3 class="font-extrabold text-base">✍️ Đăng chương mới lên GitHub</h3>
+        <button type="button" onclick="closeAddChapterModal()" class="w-8 h-8 rounded-full sub-surface font-bold text-sm">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold block mb-1">Chọn truyện:</label>
+          <select id="new-chap-story" onchange="updateSuggestedChapterNum()" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none"></select>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="font-bold block mb-1">Số chương:</label>
+            <input type="text" id="new-chap-num" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          </div>
+          <div class="col-span-2">
+            <label class="font-bold block mb-1">Tên chương:</label>
+            <input type="text" id="new-chap-title" placeholder="VD: Buổi chiều gió nhẹ" class="w-full p-2.5 rounded-xl border sub-surface font-bold focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Nội dung chương (*):</label>
+          <textarea id="new-chap-content" rows="7" placeholder="Viết hoặc dán nội dung chương mới vào đây..." class="w-full p-3 rounded-xl border sub-surface leading-relaxed focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Lời nhắn tác giả (tuỳ chọn):</label>
+          <input type="text" id="new-chap-note" placeholder="Ghi chú nhỏ cuối chương..." class="w-full p-2.5 rounded-xl border sub-surface focus:outline-none" />
+        </div>
+      </div>
+
+      <button type="button" id="btn-submit-new-chap" onclick="submitNewChapterToGitHub()" class="w-full py-3 rounded-xl accent-bg text-white text-xs font-extrabold shadow-sm">
+        🚀 Đăng chương lên GitHub
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-text" class="px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-bold shadow-lg"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      config: 'gtn_gh_config_v1',
+      progress: 'gtn_gh_progress_v1',
+      prefs: 'gtn_gh_prefs_v1'
+    };
+
+    const COVER_PALETTES = [
+      'from-amber-200 to-rose-200',
+      'from-indigo-200 to-purple-300',
+      'from-emerald-200 to-teal-200',
+      'from-sky-200 to-indigo-200',
+      'from-pink-200 to-amber-100'
+    ];
+
+    let appData = { stories: [], extras: [] };
+    let currentStoryId = null;
+    let currentChapterIndex = 0;
+    let sortDescending = false;
+    let ghConfig = { owner: '', repo: '', branch: 'main', path: 'stories.json', token: '' };
+    let readerPrefs = { theme: 'light', fontSize: 18, fontFamily: 'serif' };
+
+    function isAuthorAuthenticated() {
+      return Boolean(ghConfig.owner && ghConfig.repo && ghConfig.token);
+    }
+
+    function autoDetectRepoFromUrl() {
+      const host = window.location.hostname || '';
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const repo = parts[0] || '';
+        return { owner, repo };
+      }
+      return { owner: '', repo: '' };
+    }
+
+    async function initApp() {
+      const savedPrefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.prefs) || 'null');
+      if (savedPrefs) readerPrefs = { ...readerPrefs, ...savedPrefs };
+      applyReaderPrefs();
+
+      const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.config) || 'null');
+      const detected = autoDetectRepoFromUrl();
+      ghConfig = {
+        owner: savedCfg?.owner || detected.owner || '',
+        repo: savedCfg?.repo || detected.repo || '',
+        branch: savedCfg?.branch || 'main',
+        path: savedCfg?.path || 'stories.json',
+        token: savedCfg?.token || ''
+      };
+
+      updateAuthorUI();
+      await loadStoriesFromRepo(false);
+    }
+
+    function updateAuthorUI() {
+      const authed = isAuthorAuthenticated();
+      document.getElementById('mode-subtitle').textContent = authed
+        ? `Chế độ tác giả • ${ghConfig.owner}/${ghConfig.repo}`
+        : 'Chế độ độc giả';
+      document.getElementById('author-lock-icon').textContent = authed ? '🔓' : '🔒';
+      document.getElementById('author-btn-label').textContent = authed ? 'Tác giả' : 'Đăng nhập';
+      document.getElementById('author-toolbar').classList.toggle('hidden', !authed);
+      document.getElementById('btn-delete-story').classList.toggle('hidden', !authed);
+      document.getElementById('btn-detail-add-chap').classList.toggle('hidden', !authed);
+      renderHome();
+      if (currentStoryId) {
+        const st = appData.stories.find(s => s.id === currentStoryId);
+        if (st) renderChapterList(st);
+      }
+    }
+
+    function getRepoDataUrl() {
+      if (ghConfig.owner && ghConfig.repo) {
+        return `https://raw.githubusercontent.com/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/${encodeURIComponent(ghConfig.branch || 'main')}/${ghConfig.path || 'stories.json'}?t=${Date.now()}`;
+      }
+      return `./stories.json?t=${Date.now()}`;
+    }
+
+    async function loadStoriesFromRepo(showFeedback = false) {
+      try {
+        const res = await fetch(getRepoDataUrl(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        appData = {
+          stories: Array.isArray(json.stories) ? json.stories : [],
+          extras: Array.isArray(json.extras) ? json.extras : []
+        };
+        renderHome();
+        renderExtras();
+        if (showFeedback) showToast('✅ Đã đồng bộ dữ liệu mới nhất!');
+      } catch (err) {
+        console.error(err);
+        document.getElementById('story-list').innerHTML = `
+          <div class="rounded-3xl p-6 border card-surface text-center space-y-2 text-xs">
+            <div class="font-extrabold text-sm">Chưa tải được file stories.json</div>
+            <p class="text-muted-custom">Nếu mở trực tiếp từ máy (file://), hãy mở qua link GitHub Pages hoặc bấm <strong>Đăng nhập</strong> để điền thông tin kho GitHub.</p>
+          </div>
+        `;
+      }
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    async function pushStoriesToGitHub(commitMessage) {
+      if (!isAuthorAuthenticated()) {
+        openAuthorModal();
+        throw new Error('Chưa cấu hình GitHub Token');
+      }
+
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${encodeURIComponent(ghConfig.path || 'stories.json')}`;
+      const headers = {
+        'Authorization': `Bearer ${ghConfig.token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      let sha = undefined;
+      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(ghConfig.branch || 'main')}`, { headers });
+      if (getRes.ok) {
+        const fileInfo = await getRes.json();
+        sha = fileInfo.sha;
+      } else if (getRes.status !== 404) {
+        const errBody = await getRes.json().catch(() => ({}));
+        throw new Error(errBody.message || 'Không đọc được trạng thái file trên GitHub');
+      }
+
+      const payload = {
+        message: commitMessage,
+        content: toBase64Utf8(JSON.stringify(appData, null, 2) + '
+'),
+        branch: ghConfig.branch || 'main'
+      };
+      if (sha) payload.sha = sha;
+
+      const putRes = await fetch(apiBase, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(payload)
+      });
+
+      if (!putRes.ok) {
+        const errBody = await putRes.json().catch(() => ({}));
+        throw new Error(errBody.message || 'Lưu lên GitHub thất bại');
+      }
+    }
+
+    // Giao diện đọc
+    function applyReaderPrefs() {
+      document.body.classList.remove('theme-sepia', 'theme-dark');
+      if (readerPrefs.theme === 'sepia') document.body.classList.add('theme-sepia');
+      if (readerPrefs.theme === 'dark') document.body.classList.add('theme-dark');
+      document.documentElement.style.setProperty('--reader-size', readerPrefs.fontSize + 'px');
+      document.getElementById('font-size-label').textContent = readerPrefs.fontSize + 'px';
+      const fontVal = readerPrefs.fontFamily === 'serif' ? "'Lora', serif" : "'Be Vietnam Pro', sans-serif";
+      document.documentElement.style.setProperty('--reader-font', fontVal);
+      localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify(readerPrefs));
+    }
+
+    function setTheme(t) { readerPrefs.theme = t; applyReaderPrefs(); }
+    function changeFontSize(d) { readerPrefs.fontSize = Math.min(26, Math.max(14, readerPrefs.fontSize + d)); applyReaderPrefs(); }
+    function setFontFamily(f) { readerPrefs.fontFamily = f; applyReaderPrefs(); }
+    function toggleSettingsDrawer() { document.getElementById('settings-drawer').classList.toggle('hidden'); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('opacity-0');
+      setTimeout(() => el.classList.add('opacity-0'), 2500);
+    }
+
+    function switchTab(tabName) {
+      ['tab-home', 'tab-detail', 'tab-reader', 'tab-extras'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      ['home', 'read', 'extras'].forEach(nav => {
+        const btn = document.getElementById('nav-' + nav);
+        const active = (nav === tabName) || (nav === 'read' && tabName === 'reader') || (nav === 'home' && tabName === 'detail');
+        btn.className = active
+          ? 'flex flex-col items-center gap-0.5 text-xs font-extrabold accent-text'
+          : 'flex flex-col items-center gap-0.5 text-xs font-bold text-muted-custom';
+      });
+
+      if (tabName === 'home') renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHome() {
+      const stories = appData.stories || [];
+      document.getElementById('story-count-badge').textContent = `${stories.length} truyện`;
+
+      const progress = JSON.parse(localStorage.getItem(STORAGE_KEYS.progress) || 'null');
+      const contBox = document.getElementById('continue-reading-box');
+      let valid = false;
+      if (progress) {
+        const st = stories.find(s => s.id === progress.storyId);
+        const ch = st?.chapters?.[progress.chapIdx];
+        if (st && ch) {
+          valid = true;
+          contBox.classList.remove('hidden');
+          document.getElementById('continue-story-title').textContent = st.title;
+          document.getElementById('continue-chapter-title').textContent = `${ch.number}: ${ch.title}`;
+          document.getElementById('continue-btn').onclick = () => openReader(st.id, progress.chapIdx);
+        }
+      }
+      if (!valid) contBox.classList.add('hidden');
+
+      const authed = isAuthorAuthenticated();
+      const listEl = document.getElementById('story-list');
+      if (stories.length === 0) {
+        listEl.innerHTML = `<div class="rounded-3xl p-7 border card-surface text-center text-xs text-muted-custom">Chưa có truyện nào trên kệ.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = stories.map(st => `
+        <div onclick="openStoryDetail('${escapeHtml(st.id)}')"
+          class="rounded-3xl p-4 border card-surface shadow-sm flex gap-4 items-center cursor-pointer active:scale-[0.99] transition">
+          <div class="w-20 h-28 rounded-2xl bg-gradient-to-br ${escapeHtml(st.coverBg || 'from-amber-200 to-rose-200')} flex items-center justify-center text-3xl shrink-0 shadow-inner">
+            ${escapeHtml(st.coverEmoji || '📖')}
+          </div>
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap gap-1">
+                ${(st.tags || []).map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full accent-soft-bg accent-text">${escapeHtml(t)}</span>`).join('')}
+              </div>
+              ${authed ? `<button type="button" onclick="event.stopPropagation(); deleteStoryOnGitHub('${escapeHtml(st.id)}')" class="text-xs px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-500/10 shrink-0">🗑️</button>` : ''}
+            </div>
+            <h3 class="font-extrabold text-base leading-snug line-clamp-2">${escapeHtml(st.title)}</h3>
+            <p class="text-xs text-muted-custom line-clamp-2 leading-relaxed">${escapeHtml(st.description || '')}</p>
+            <div class="text-[11px] font-bold text-muted-custom pt-0.5 flex items-center justify-between">
+              <span>✍️ ${escapeHtml(st.author || 'Tác giả')}</span>
+              <span class="accent-text">${(st.chapters || []).length} chương ➔</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openStoryDetail(storyId) {
+      currentStoryId = storyId;
+      const st = appData.stories.find(s => s.id === storyId);
+      if (!st) return;
+
+      const chaps = st.chapters || [];
+      document.getElementById('detail-cover').textContent = st.coverEmoji || '📖';
+      document.getElementById('detail-title').textContent = st.title;
+      document.getElementById('detail-author').textContent = `Tác giả: ${st.author || 'Ẩn danh'}`;
+      document.getElementById('detail-status').textContent = st.status || `Đang ra • ${chaps.length} chương`;
+      document.getElementById('detail-desc').textContent = st.description || '';
+      document.getElementById('detail-tags').innerHTML = (st.tags || [])
+        .map(t => `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full accent-soft-bg accent-text">${escapeHtml(t)}</span>`).join('');
+
+      document.getElementById('btn-read-first').disabled = chaps.length === 0;
+      document.getElementById('btn-read-latest').disabled = chaps.length === 0;
+      document.getElementById('btn-read-first').onclick = () => openReader(st.id, 0);
+      document.getElementById('btn-read-latest').onclick = () => openReader(st.id, chaps.length - 1);
+      document.getElementById('btn-delete-story').onclick = () => deleteStoryOnGitHub(st.id);
+
+      renderChapterList(st);
+      switchTab('detail');
+    }
+
+    function toggleChapterSort() {
+      sortDescending = !sortDescending;
+      document.getElementById('sort-chapter-btn').textContent = sortDescending ? '⇅ Mới → Cũ' : '⇅ Cũ → Mới';
+      const st = appData.stories.find(s => s.id === currentStoryId);
+      if (st) renderChapterList(st);
+    }
+
+    function renderChapterList(st) {
+      const chaps = st.chapters || [];
+      const container = document.getElementById('chapter-list');
+      if (!chaps.length) {
+        container.innerHTML = `<div class="py-6 text-center text-xs text-muted-custom">Truyện chưa có chương nào.</div>`;
+        return;
+      }
+      const indexed = chaps.map((ch, idx) => ({ ...ch, origIdx: idx }));
+      if (sortDescending) indexed.reverse();
+
+      container.innerHTML = indexed.map(ch => `
+        <button type="button" onclick="openReader('${escapeHtml(st.id)}', ${ch.origIdx})"
+          class="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-75 transition">
+          <div class="min-w-0">
+            <div class="font-bold text-sm truncate">
+              <span class="accent-text mr-1">${escapeHtml(ch.number)}:</span>${escapeHtml(ch.title)}
+            </div>
+            <div class="text-[11px] text-muted-custom mt-0.5">Đăng ngày ${escapeHtml(ch.date || '')}</div>
+          </div>
+          <span class="text-xs font-bold text-muted-custom shrink-0">Đọc ➔</span>
+        </button>
+      `).join('');
+    }
+
+    function openLastOrFirstRead() {
+      const progress = JSON.parse(localStorage.getItem(STORAGE_KEYS.progress) || 'null');
+      if (progress) {
+        const st = appData.stories.find(s => s.id === progress.storyId);
+        if (st && st.chapters?.[progress.chapIdx]) {
+          openReader(progress.storyId, progress.chapIdx);
+          return;
+        }
+      }
+      const first = appData.stories.find(s => (s.chapters || []).length > 0);
+      if (first) openReader(first.id, 0);
+      else showToast('📚 Chưa có chương nào để đọc.');
+    }
+
+    function openReader(storyId, chapIdx) {
+      const st = appData.stories.find(s => s.id === storyId);
+      if (!st || !st.chapters?.[chapIdx]) return;
+
+      currentStoryId = storyId;
+      currentChapterIndex = chapIdx;
+      localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify({ storyId, chapIdx }));
+
+      const ch = st.chapters[chapIdx];
+      document.getElementById('reader-story-name').textContent = st.title;
+      document.getElementById('reader-back-detail').onclick = () => openStoryDetail(st.id);
+      document.getElementById('reader-chap-num').textContent = ch.number;
+      document.getElementById('reader-chap-title').textContent = ch.title;
+
+      const words = ch.content.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById('reader-chap-meta').textContent = `Ngày đăng: ${ch.date || ''} • ~${words.toLocaleString('vi-VN')} chữ`;
+
+      const paras = ch.content.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      document.getElementById('reader-body').innerHTML = paras.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+
+      const noteBox = document.getElementById('reader-author-note-box');
+      if (ch.note && ch.note.trim()) {
+        noteBox.classList.remove('hidden');
+        document.getElementById('reader-author-note').textContent = ch.note;
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      const sel = document.getElementById('reader-chap-select');
+      sel.innerHTML = st.chapters.map((c, i) => `<option value="${i}" ${i === chapIdx ? 'selected' : ''}>${escapeHtml(c.number)}</option>`).join('');
+
+      document.getElementById('btn-prev-chap').disabled = chapIdx <= 0;
+      document.getElementById('btn-next-chap').disabled = chapIdx >= st.chapters.length - 1;
+      switchTab('reader');
+    }
+
+    function navigateChapter(step) { openReader(currentStoryId, currentChapterIndex + step); }
+    function jumpToChapter(idx) { openReader(currentStoryId, Number(idx)); }
+
+    function renderExtras() {
+      document.getElementById('extras-list').innerHTML = (appData.extras || []).map(item => `
+        <div class="rounded-3xl p-5 border card-surface shadow-sm space-y-2">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full accent-soft-bg accent-text">
+            ${escapeHtml(item.badge)}
+          </span>
+          <h3 class="font-extrabold text-base">${escapeHtml(item.title)}</h3>
+          <p class="text-xs sm:text-sm text-muted-custom leading-relaxed">${escapeHtml(item.content)}</p>
+        </div>
+      `).join('');
+    }
+
+    // Modal Tác giả
+    function openAuthorModal() {
+      document.getElementById('cfg-owner').value = ghConfig.owner || '';
+      document.getElementById('cfg-repo').value = ghConfig.repo || '';
+      document.getElementById('cfg-branch').value = ghConfig.branch || 'main';
+      document.getElementById('cfg-path').value = ghConfig.path || 'stories.json';
+      document.getElementById('cfg-token').value = ghConfig.token || '';
+      document.getElementById('author-modal').classList.remove('hidden');
+    }
+
+    function closeAuthorModal() {
+      document.getElementById('author-modal').classList.add('hidden');
+    }
+
+    function saveAuthorConfig() {
+      const owner = document.getElementById('cfg-owner').value.trim();
+      const repo = document.getElementById('cfg-repo').value.trim();
+      const branch = document.getElementById('cfg-branch').value.trim() || 'main';
+      const path = document.getElementById('cfg-path').value.trim() || 'stories.json';
+      const token = document.getElementById('cfg-token').value.trim();
+
+      if (!owner || !repo || !token) {
+        showToast('⚠️ Điền đủ Username, Repo và Token nhé!');
+        return;
+      }
+
+      ghConfig = { owner, repo, branch, path, token };
+      localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(ghConfig));
+      updateAuthorUI();
+      closeAuthorModal();
+      showToast('🔓 Đã bật chế độ tác giả!');
+      loadStoriesFromRepo(false);
+    }
+
+    function logoutAuthorMode() {
+      ghConfig.token = '';
+      localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(ghConfig));
+      updateAuthorUI();
+      closeAuthorModal();
+      showToast('🔒 Đã khoá quyền tác giả.');
+    }
+
+    // Thêm & Xoá truyện trên GitHub
+    function openAddStoryModal() {
+      if (!isAuthorAuthenticated()) return openAuthorModal();
+      document.getElementById('new-story-title').value = '';
+      document.getElementById('new-story-emoji').value = '🌸';
+      document.getElementById('new-story-author').value = 'Cửu Nhỏ Vị Chanh';
+      document.getElementById('new-story-tags').value = '';
+      document.getElementById('new-story-desc').value = '';
+      document.getElementById('new-story-c1-title').value = '';
+      document.getElementById('new-story-c1-content').value = '';
+      document.getElementById('add-story-modal').classList.remove('hidden');
+    }
+
+    function closeAddStoryModal() {
+      document.getElementById('add-story-modal').classList.add('hidden');
+    }
+
+    async function submitNewStoryToGitHub() {
+      const title = document.getElementById('new-story-title').value.trim();
+      if (!title) return showToast('⚠️ Bồ nhập tên truyện trước nhé!');
+
+      const btn = document.getElementById('btn-submit-new-story');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang đẩy lên GitHub...';
+
+      try {
+        const coverEmoji = document.getElementById('new-story-emoji').value.trim() || '📖';
+        const author = document.getElementById('new-story-author').value.trim() || 'Cửu Nhỏ Vị Chanh';
+        const rawTags = document.getElementById('new-story-tags').value.trim();
+        const tags = rawTags ? rawTags.split(',').map(t => t.trim()).filter(Boolean) : ['Truyện mới'];
+        const description = document.getElementById('new-story-desc').value.trim() || 'Chưa có mô tả.';
+        const c1Title = document.getElementById('new-story-c1-title').value.trim();
+        const c1Content = document.getElementById('new-story-c1-content').value.trim();
+
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+        const chapters = c1Content ? [{
+          id: 'c-' + Date.now(),
+          number: 'Chương 1',
+          title: c1Title || 'Mở đầu',
+          date: dateStr,
+          note: '',
+          content: c1Content
+        }] : [];
+
+        const newStory = {
+          id: 'story-' + Date.now(),
+          title,
+          author,
+          coverEmoji,
+          coverBg: COVER_PALETTES[appData.stories.length % COVER_PALETTES.length],
+          status: chapters.length > 0 ? `Đang ra • ${chapters.length} chương` : 'Mới tạo • 0 chương',
+          tags,
+          description,
+          chapters
+        };
+
+        appData.stories.unshift(newStory);
+        await pushStoriesToGitHub(`Add story: ${title}`);
+
+        closeAddStoryModal();
+        renderHome();
+        showToast('✅ Đã xuất bản truyện mới lên GitHub!');
+        openStoryDetail(newStory.id);
+      } catch (err) {
+        showToast('❌ Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Xuất bản truyện lên GitHub';
+      }
+    }
+
+    async function deleteStoryOnGitHub(storyId) {
+      if (!isAuthorAuthenticated()) return openAuthorModal();
+      const st = appData.stories.find(s => s.id === storyId);
+      if (!st) return;
+
+      if (!confirm(`Xoá vĩnh viễn truyện "${st.title}" trên GitHub?`)) return;
+
+      const backup = JSON.parse(JSON.stringify(appData.stories));
+      appData.stories = appData.stories.filter(s => s.id !== storyId);
+
+      try {
+        await pushStoriesToGitHub(`Delete story: ${st.title}`);
+        if (currentStoryId === storyId) currentStoryId = null;
+        renderHome();
+        showToast('🗑️ Đã xoá truyện trên GitHub!');
+        switchTab('home');
+      } catch (err) {
+        appData.stories = backup;
+        showToast('❌ Xoá thất bại: ' + err.message);
+      }
+    }
+
+    // Thêm chương trên GitHub
+    function updateSuggestedChapterNum() {
+      const sid = document.getElementById('new-chap-story').value;
+      const st = appData.stories.find(s => s.id === sid);
+      document.getElementById('new-chap-num').value = `Chương ${(st?.chapters?.length || 0) + 1}`;
+    }
+
+    function openAddChapterModal(preselectStoryId = null) {
+      if (!isAuthorAuthenticated()) return openAuthorModal();
+      if (!appData.stories.length) return showToast('⚠️ Tạo truyện trước đã bồ ơi!');
+
+      const sel = document.getElementById('new-chap-story');
+      sel.innerHTML = appData.stories.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join('');
+      const targetId = preselectStoryId || currentStoryId || appData.stories[0].id;
+      if (appData.stories.some(s => s.id === targetId)) sel.value = targetId;
+
+      updateSuggestedChapterNum();
+      document.getElementById('new-chap-title').value = '';
+      document.getElementById('new-chap-content').value = '';
+      document.getElementById('new-chap-note').value = '';
+      document.getElementById('add-chapter-modal').classList.remove('hidden');
+    }
+
+    function closeAddChapterModal() {
+      document.getElementById('add-chapter-modal').classList.add('hidden');
+    }
+
+    async function submitNewChapterToGitHub() {
+      const storyId = document.getElementById('new-chap-story').value;
+      const number = document.getElementById('new-chap-num').value.trim() || 'Chương mới';
+      const title = document.getElementById('new-chap-title').value.trim() || 'Không tiêu đề';
+      const content = document.getElementById('new-chap-content').value.trim();
+      const note = document.getElementById('new-chap-note').value.trim();
+
+      if (!content) return showToast('⚠️ Bồ chưa nhập nội dung chương!');
+
+      const btn = document.getElementById('btn-submit-new-chap');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang đăng chương...';
+
+      const target = appData.stories.find(s => s.id === storyId);
+      const prevChapters = target ? JSON.parse(JSON.stringify(target.chapters || [])) : [];
+
+      try {
+        if (!target) throw new Error('Không tìm thấy truyện');
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+        const newChap = {
+          id: 'c-' + Date.now(),
+          number,
+          title,
+          date: dateStr,
+          note,
+          content
+        };
+
+        target.chapters = target.chapters || [];
+        target.chapters.push(newChap);
+        target.status = `Đang ra • ${target.chapters.length} chương`;
+
+        await pushStoriesToGitHub(`Add ${number} to ${target.title}`);
+
+        closeAddChapterModal();
+        showToast('✅ Đã đăng chương mới lên GitHub!');
+        openReader(target.id, target.chapters.length - 1);
+      } catch (err) {
+        if (target) {
+          target.chapters = prevChapters;
+          target.status = prevChapters.length > 0 ? `Đang ra • ${prevChapters.length} chương` : 'Mới tạo • 0 chương';
+        }
+        showToast('❌ Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Đăng chương lên GitHub';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
