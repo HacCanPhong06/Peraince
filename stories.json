@@ -1,0 +1,62 @@
+{
+  "stories": [
+    {
+      "id": "story-1",
+      "title": "Nắng Tháng Mười Một Trên Sân Thượng",
+      "author": "Cửu Nhỏ Vị Chanh",
+      "coverEmoji": "🍋",
+      "coverImage": "",
+      "coverBg": "from-amber-200 to-rose-200",
+      "status": "Đang ra • 2 chương",
+      "tags": [
+        "Bách hợp",
+        "Học đường",
+        "Nhẹ nhàng"
+      ],
+      "description": "Câu chuyện nhỏ về những buổi chiều tan học muộn, hai cô bạn cùng bàn chia nhau hộp sữa vị chanh và những bí mật chưa từng kể trên tầng thượng khu C.",
+      "chapters": [
+        {
+          "id": "c1",
+          "number": "Chương 1",
+          "title": "Chỗ ngồi cạnh cửa sổ",
+          "date": "05/12/2026",
+          "note": "Chương mở đầu làm quen nhẹ nhàng, chúc nhỏ bạn đọc vui vẻ nha!",
+          "content": "Gió tháng mười một thổi qua hành lang lớp học mang theo cái se lạnh rất khẽ, đủ để làm mấy tờ giấy nháp trên bàn bay lật phật.\n\nLâm Vy chống cằm nhìn ra khoảng sân trường ngập nắng nhạt, tay vẫn xoay xoay cây bút bi đã gần hết mực. Bên cạnh cô, Minh Thư đang cặm cụi chép nốt mấy dòng công thức cuối cùng trên bảng trước khi chuông reo.\n\n\"Cậu không chép bài à? Tuần sau kiểm tra rồi đấy.\" Minh Thư khẽ đẩy cuốn vở sang giữa bàn, giọng nói nhỏ nhẹ nhưng lúc nào cũng nghe rõ mồn một giữa tiếng ồn ào của cả lớp.\n\nLâm Vy bật cười, nghiêng đầu nhìn người bạn cùng bàn: \"Có cậu ở đây rồi, tớ sợ gì chứ.\"\n\nMinh Thư khựng lại một nhịp, vành tai hơi ửng đỏ nhưng vẫn giả vờ nghiêm mặt thu vở về: \"Lười vừa thôi, chiều nay lên sân thượng tớ kèm cho.\""
+        },
+        {
+          "id": "c2",
+          "number": "Chương 2",
+          "title": "Hộp sữa vị chanh",
+          "date": "07/12/2026",
+          "note": "Sắp tới sẽ có thêm nhân vật mới xuất hiện ở chương 3 nhé.",
+          "content": "Sân thượng khu C lúc năm giờ chiều vắng tanh, chỉ có ánh hoàng hôn nhuộm vàng cả bức tường gạch cũ.\n\nMinh Thư ngồi trên bậc thềm, mở cặp lấy ra hai hộp sữa lạnh rồi đưa cho Lâm Vy một hộp. \"Uống đi cho tỉnh táo, nãy giờ cậu ngáp ba lần rồi.\"\n\nLâm Vy đón lấy hộp sữa, chạm phải đầu ngón tay lành lạnh của đối phương liền khẽ mỉm cười: \"Cảm ơn cậu. Mà này, sau này lên đại học, tụi mình vẫn học chung thành phố chứ?\"\n\nGió chiều khẽ lùa qua mái tóc dài của Minh Thư. Cô nhìn thẳng vào mắt Lâm Vy, gật đầu thật chắc chắn: \"Ừ, cậu đi đâu tớ theo đó.\""
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "title": "Chiến Thần Của Những Vùng Đất (Ngoại Truyện)",
+      "author": "Cửu Nhỏ Vị Chanh",
+      "coverEmoji": "⚔️",
+      "coverImage": "",
+      "coverBg": "from-indigo-200 to-purple-300",
+      "status": "Bản thảo • 1 chương",
+      "tags": [
+        "Esports",
+        "Đồng nhân",
+        "Hành động"
+      ],
+      "description": "Hậu trường giải đấu Dragon Fairy Esports Championship và những màn phối hợp ăn ý ngoài sàn đấu của các tuyển thủ.",
+      "chapters": [
+        {
+          "id": "e1",
+          "number": "Chương 1",
+          "title": "Phòng tập lúc 10 giờ đêm",
+          "date": "07/12/2026",
+          "note": "Đoạn này viết nháp thử không khí phòng tập của đội tuyển.",
+          "content": "Ánh sáng xanh từ màn hình điện thoại hắt lên khuôn mặt tập trung cao độ của đội trưởng. Chỉ còn đúng ba mươi giây nữa là trận đấu tập kết thúc.\n\n\"Đường giữa giữ vị trí, đừng đẩy cao quá, rừng đối phương sắp lên rồi.\" Giọng nói bình tĩnh vang lên qua tai nghe Discord.\n\nNgay khoảnh khắc đối phương vừa lộ tầm nhìn ở bụi cỏ ven sông, cú tung chiêu chuẩn xác đến từng mili-giây đã khóa chặt chủ lực đội bạn. Cả phòng tập vỡ òa trong tiếng reo hò."
+        }
+      ]
+    }
+  ]
+}
